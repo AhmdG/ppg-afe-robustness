@@ -1,0 +1,64 @@
+{
+  "description": "Phase-3 planning power simulation, config v1 (24.11.2026). Planning only, not part of the evidence.",
+  "inputs": {
+    "main": {
+      "search_root": "runs",
+      "run_dir": "p2_analysis_20261120T133017Z_5e9435d7",
+      "file": "per_subject_metrics.csv",
+      "subject_col": "subject", "cid_col": "cid", "mode_col": "mode", "target_col": "target", "mae_col": "mae"
+    },
+    "s4": {
+      "search_root": "runs",
+      "run_dir": "p2_sens_compare_20261124T084416Z_f35daf19",
+      "file": "S4/per_subject_metrics.csv",
+      "subject_col": "subject", "cid_col": "cid", "mode_col": "mode", "target_col": "target", "mae_col": "mae"
+    }
+  },
+  "clean_cid": "clean",
+  "cells": [
+    {"id": "A1", "input": "s4", "cid": "lpf_hz=6",    "mode": "cf",  "target": "SBP"},
+    {"id": "A2", "input": "s4", "cid": "lpf_hz=6",    "mode": "cf",  "target": "DBP"},
+    {"id": "A3", "input": "s4", "cid": "hpf_hz=0.1",  "mode": "cf",  "target": "SBP"},
+    {"id": "A4", "input": "s4", "cid": "hpf_hz=0.25", "mode": "cf",  "target": "DBP"},
+    {"id": "C_SBP_lpf6",    "input": "main", "cid": "lpf_hz=6",     "mode": "cal", "target": "SBP"},
+    {"id": "C_SBP_hpf0.05", "input": "main", "cid": "hpf_hz=0.05",  "mode": "cal", "target": "SBP"},
+    {"id": "C_SBP_snr20",   "input": "main", "cid": "snr_db=20",    "mode": "cal", "target": "SBP"},
+    {"id": "C_SBP_fs31.25", "input": "main", "cid": "fs_hz=31.25",  "mode": "cal", "target": "SBP"},
+    {"id": "C_SBP_bits6",   "input": "main", "cid": "bits=6",       "mode": "cal", "target": "SBP"},
+    {"id": "C_SBP_clip0.9", "input": "main", "cid": "clip_rel=0.9", "mode": "cal", "target": "SBP"},
+    {"id": "C_DBP_lpf6",    "input": "main", "cid": "lpf_hz=6",     "mode": "cal", "target": "DBP"},
+    {"id": "C_DBP_hpf0.25", "input": "main", "cid": "hpf_hz=0.25",  "mode": "cal", "target": "DBP"},
+    {"id": "C_DBP_snr20",   "input": "main", "cid": "snr_db=20",    "mode": "cal", "target": "DBP"},
+    {"id": "C_DBP_fs31.25", "input": "main", "cid": "fs_hz=31.25",  "mode": "cal", "target": "DBP"},
+    {"id": "C_DBP_bits5",   "input": "main", "cid": "bits=5",       "mode": "cal", "target": "DBP"},
+    {"id": "C_DBP_clip0.8", "input": "main", "cid": "clip_rel=0.8", "mode": "cal", "target": "DBP"}
+  ],
+  "families": {
+    "A_LP":      ["A1", "A2"],
+    "A":         ["A1", "A2", "A3", "A4"],
+    "C12":       ["C_SBP_lpf6", "C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6", "C_SBP_clip0.9",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"],
+    "C10":       ["C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"],
+    "A_LP+C10":  ["A1", "A2", "C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"],
+    "A+C10":     ["A1", "A2", "A3", "A4", "C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"],
+    "A_LP+C12":  ["A1", "A2", "C_SBP_lpf6", "C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6", "C_SBP_clip0.9",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"],
+    "A+C12":     ["A1", "A2", "A3", "A4", "C_SBP_lpf6", "C_SBP_hpf0.05", "C_SBP_snr20", "C_SBP_fs31.25", "C_SBP_bits6", "C_SBP_clip0.9",
+                  "C_DBP_lpf6", "C_DBP_hpf0.25", "C_DBP_snr20", "C_DBP_fs31.25", "C_DBP_bits5", "C_DBP_clip0.8"]
+  },
+  "subset_rationale": "C10 = C12 without SBP lpf_hz=6 (cal) and SBP clip_rel=0.9 (cal). Reason, recorded 24.11.2026 before any simulation output: these two cells bind N (normal approximation from Phase-2 intervals: 246 and 169 subjects for 90 % power; pessimistic power 0.54 and 0.79 at N = 333). If C10 is chosen, the confirmed claim covers these 10 calibration cells only, not all 12.",
+  "n_grid": [100, 150, 200, 250, 270, 290, 310, 333],
+  "target_powers": [0.8, 0.9],
+  "ceiling_eligible": 333,
+  "pool": 580,
+  "eligibility": {"eligible": 458, "classified": 796},
+  "margin": 1.0,
+  "bootstrap_B": 2000,
+  "sims": 1000,
+  "seed": 20261124,
+  "seed_note": "Planning seed only. Distinct from the study seeds 20261014 (bootstrap, noise base) and 20261116 (allocation). Not to be reused for any Phase-3 seed (D-11).",
+  "expected_n_subjects": 458
+}

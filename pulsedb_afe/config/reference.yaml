@@ -1,0 +1,78 @@
+# Frozen reference configuration aligned with AFE/BP Specification v2.0.
+# Reproduction targets below come from model_identity_summary.json (43,733 segments).
+# The reference runner reads dataset, preprocessing, context, identity_regression and runtime.
+# v0.4.0: model_record.sha256_sbp / sha256_dbp are ENFORCED by the sweep and the reference runner (abort on mismatch;
+# --allow-hash-mismatch overrides and is recorded). The rest of model_record and lineage_record is checked by
+# `python -m pulsedb_afe.tools.check_spec_vs_config`; lineage itself by `...tools.check_subject_overlap`.
+# NOTE: write floats in YAML 1.1 style with a dot (1.0e-12); PyYAML parses "1e-12" as a string.
+specification:
+  version: "2.0"
+  phase: phase1_exploratory
+  model_status: frozen
+
+model_record:
+  architecture: PulseDB_ResNet18_1D_PPG_only
+  input_channels: 1
+  expected_parameters_per_network: 3844417
+  sha256_sbp: 2b047a8527f393cd2d694fe5dc8d7e7605f1cfc5e04a791b8fdddd4ba90ae37b
+  sha256_dbp: 088b68e3fa0ed0cdd8f0ccaa0df4c09cc5881f6c9e34b5c6ab007bec28cbe520
+  weights_frozen: true
+  finetuning_allowed: false
+
+lineage_record:
+  train_file: VitalDB_Train_Subset.mat
+  test_file: VitalDB_CalFree_Test_Subset.mat
+  train_test_person_overlap_reported: 0  # per the specification's LINEAGE_RESULT, not re-checked here
+  one_evaluation_file_per_person_reported: true
+  relation_to_calfree_test_subset: all   # recorded from runs/lineage_result.json (144 of 144 CalFree test persons; 0 overlap with training)
+
+dataset:
+  name: PulseDB_v2_VitalDB
+  data_dir: null                        # override with --data-dir or $PULSEDB_DIR; all paths below are relative to it
+  segments_dir: PulseDB_Vital_selected
+  manifest_csv: PulseDB_v2_context_audit_full/context_eligibility_manifest.csv
+  verification_csv: PulseDB_v2_context_audit_full/context_reconstruction_check.csv
+  outputs_dir: pulsedb_outputs          # e0_predictions.csv + 2 checkpoints
+  n_subjects: 144
+  n_eligible_segments: 43733
+
+preprocessing:
+  fs: 125.0
+  segment_length: 1250
+  filter:
+    type: cheby2
+    order: 4
+    stopband_db: 20.0
+    band_hz: [0.5, 8.0]
+    zero_phase: true                    # sosfiltfilt on the whole context, then slice
+  normalization: minmax_per_window
+  minmax_degenerate_threshold: 1.0e-12  # matches real minmax()
+  wave_rmse_threshold: 1.0e-3           # eligibility + per-segment waveform check
+  stored_bridge_tol: 1.0e-15            # PPG_Record_F -> minmax -> PPG_F (observed max 7.05e-17)
+
+context:
+  segments_per_side: 4                  # identity script default
+  require_nl_ge: 1
+  require_nr_ge: 1
+  timestamp_tol_factor: 0.05            # tol = 0.05/fs
+
+identity_regression:
+  # Check A — (i) identity AFE vs reference pipeline; (ii) checkpoint on stored PPG_F vs saved e0
+  checkA_sbp_max_delta_mmHg: 1.0e-3
+  checkA_dbp_max_delta_mmHg: 1.0e-3
+  # Check B — internal reference pipeline vs saved e0_predictions
+  # Historical measured values (spec §1.6)
+  checkB_sbp_max_delta_mmHg: 0.0194549560546875
+  checkB_dbp_max_delta_mmHg: 0.0172271728515625
+  checkB_threshold_mmHg: 0.025          # regression guard
+  # Baseline MAE on all 43,733
+  sbp_baseline_mae_mmHg: 12.522932875555194
+  dbp_baseline_mae_mmHg: 7.988556453589782
+  baseline_mae_tolerance_mmHg: 1.0e-3
+  recon_mae_tolerance_mmHg: 0.025       # |MAE_recon - baseline| <= max Check B drift
+
+runtime:
+  device: auto                          # auto | cpu | cuda
+  batch_size: 64
+  num_cpu_threads: 4
+  seed: 42

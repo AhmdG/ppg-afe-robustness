@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated study when using this implementation."
+title: "PPG AFE robustness"
+type: software
+authors:
+  - family-names: "Gdoura"
+    given-names: "Ahmed"
+    orcid: "https://orcid.org/0009-0001-3743-887X"
+    website: "https://github.com/AhmdG"
+repository-code: "https://github.com/AhmdG/ppg-afe-robustness"
+license: MIT
+keywords:
+  - photoplethysmography
+  - blood pressure estimation
+  - analog front end

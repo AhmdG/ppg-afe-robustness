@@ -1,0 +1,55 @@
+# AFE/BP STUDY — SPECIFICATION v2.0 (afe_bp_specification_v2_0.py)
+# The original Phase-1 exploratory grid is deliberately preserved (37 conditions,
+# including clean). The post-Phase-1 E2b sampling extension is declared separately
+# and can be run with config/study_v2_e2b_sampling.yaml.
+# Grids are ordered MILD -> SEVERE: the tolerance scan relies on this order.
+# v0.4.0: S1-S6 configs live in config/sensitivity/ (GENERATED from experiments/sensitivity.py; one change each).
+specification:
+  version: "2.0"
+  phase: phase1_exploratory
+  phase2_status: not_run
+  sampling_extension_config: config/study_v2_e2b_sampling.yaml  # informative; not used by the runner
+
+grids:
+  lpf_hz:   [30.0, 20.0, 15.0, 10.0, 8.0, 6.0, 4.0, 2.0]
+  hpf_hz:   [0.05, 0.10, 0.25, 0.50, 1.00]
+  snr_db:   [40.0, 30.0, 25.0, 20.0, 15.0, 10.0, 5.0]
+  fs_hz:    [100.0, 62.5, 50.0, 31.25, 25.0]          # 125.0 == clean, not repeated
+  fs_hz_extension: [20.0, 16.0, 12.5, 10.0]            # v2 amendment A2; NOT included in default Phase-1 sweep
+  bits:     [12, 10, 8, 6, 5, 4]
+  clip_rel: [1.00, 0.90, 0.80, 0.70, 0.60]
+
+afe:
+  filter_order: 1                      # v2: first-order analog-style (single pole, bilinear)
+  noise_repetitions: 5
+  random_seed_base: 20261014
+  noise_reference: subject             # subject | segment   (see CHANGES: confirm)
+  ref_peak_pct: 99.9
+  ref_range_pct: [0.05, 99.95]
+  seed_mode: legacy_masked             # legacy_masked = crc32 & 0x7FFFFFFF (all runs <= v0.3.3) | spec_literal = plain crc32 (spec v2.0 text)
+
+calibration:
+  segments_per_subject: 1              # earliest qualifying segment (by T[0])
+  max_query_segments_per_subject: 50
+  query_selection: even                # even (spread over the record) | first (closest to calibration)
+  min_query_segments: 1
+  representative_calibration: true     # ALSO predict an oracle 'cal_rep' segment (label closest to subject median): upper bound only
+
+eligibility:
+  min_eligible_segments_per_subject: 0   # 0 = Phase-1 (no floor); S6 sets 10
+
+metrics:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 20261014
+  degradation_thresholds_mmHg: [0.5, 1.0, 2.0]
+
+# v2 interpretation rules are documented here, but the current summarizer
+# computes all three rules rather than automatically enforcing a single gate.
+# Inspect Pearson, pred_std and delta_centered as well as delta_hi.
+interpretation:
+  headline_mode: cf
+  headline_rule: conservative         # 95% upper CI for paired dMAE < threshold
+  companion_rules: [point, centered]
+  confidence_intervals: descriptive_uncorrected
+  scan_order: mild_to_severe_stop_at_first_violation
+  all_grid_pass_means: lower_bound_only

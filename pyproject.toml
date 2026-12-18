@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulsedb-afe"
+version = "0.4.1"
+description = "Virtual analog-front-end sensitivity framework around frozen PulseDB ResNet18 BP models"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy>=1.10", "pandas", "pyyaml", "h5py", "torch"]
+
+[project.optional-dependencies]
+test = ["pytest", "matplotlib"]
+training = ["matplotlib", "mat73"]
+
+[tool.setuptools.packages.find]
+include = ["pulsedb_afe*"]
+
+[tool.setuptools.package-data]
+pulsedb_afe = ["config/*.yaml", "config/sensitivity/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["pulsedb_afe/tests", "p2plan/tests", "p3plan/tests", "tests"]
+markers = ["slow: full 43,733-segment reference run"]

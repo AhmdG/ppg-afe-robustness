@@ -1,0 +1,22 @@
+name: Synthetic tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements.txt -e .
+      - run: python -m pulsedb_afe.tools.check_spec_vs_config
+      - run: python -m pytest -q -m "not slow"
+      - run: python -m pytest -q p2screen/tests/test_p2_screen.py -k "window_eligibility or includeflag or d12 or identity_rules or format_and_file or field_guard or code_pins"

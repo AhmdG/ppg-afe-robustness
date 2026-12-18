@@ -1,0 +1,10 @@
+# Direct dependencies for the reported CPU evaluation. Python 3.12.2.
+numpy==2.2.3
+scipy==1.15.2
+pandas==2.3.1
+torch==2.14.1
+h5py==3.14.0
+PyYAML==6.0.2
+matplotlib==3.9.2
+mat73==0.65
+pytest==9.2.0
