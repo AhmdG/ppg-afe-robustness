@@ -60,3 +60,11 @@ The DOI identifies the study software release. The Python package retains its hi
 
 1. Department of Life Science Engineering, Technische Hochschule Mittelhessen University of Applied Sciences, Giessen, Germany
 2. Department of Mathematics and Computer Science, Free University of Berlin, Berlin, Germany
+
+## Development and AI-assisted tools
+
+Ahmed Gdoura conceived and directed this research and developed the associated software.
+
+OpenAI ChatGPT, Anthropic Claude, and Google Gemini were used as assistive tools for technical problem-solving, methodological discussions, implementation and debugging of selected software functions, visualization, and documentation.
+
+The author specified the scientific requirements and algorithms, executed the experiments, independently reviewed the implementation and numerical results, and made the final methodological and interpretive decisions. The author assumes responsibility for the software and reported findings.

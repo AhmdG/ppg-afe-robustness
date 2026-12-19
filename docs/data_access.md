@@ -1,6 +1,8 @@
 # External inputs
 
-Obtain the PulseDB v2 VitalDB-derived source recordings and matching subset metadata from an authorized source. Record the source URL, version and file checksums locally. The authors used Kaggle. A specific Kaggle mirror and snapshot have not been independently established. The original source recordings for later phases include candidates outside the standard subset files.
+Obtain the PulseDB v2 VitalDB-derived source recordings and matching subset metadata from an authorized source. Record the source URL, version and file checksums locally. The study used the VitalDB training subset (`VitalDB_Train_Subset.mat`) from [PulseDB Supplementary Subsets on Kaggle](https://doi.org/10.34740/KAGGLE/DS/2447469), as reported by the author. The exact Kaggle revision used for training has not been independently verified. Later phases required additional candidate recordings outside the standard subset files.
+
+The [PulseDB project](https://github.com/pulselabteam/PulseDB) identifies the VitalDB-derived data as [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [Wang et al. (2023)](https://doi.org/10.3389/fdgth.2022.1090854) and [Lee et al. (2022)](https://doi.org/10.1038/s41597-022-01411-5). The software archive contains no source recordings. Its MIT license covers the software only.
 
 Use a separate private working directory. Commands below assume an empty working area that contains the indicated inputs. Avoid writing into an archived experiment.
 
