@@ -1,6 +1,8 @@
 # PPG AFE robustness
 
-Maintained by [Ahmed Gdoura](https://orcid.org/0009-0001-3743-887X).
+[![DOI 10.5281/zenodo.25406436](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25406436-19557e)](https://doi.org/10.5281/zenodo.25406436)
+
+**[Ahmed Gdoura](https://orcid.org/0009-0001-3743-887X)** · [Study software v1.0.0](CHANGELOG.md) · Python engine v0.4.1
 
 How much additional analog front-end (AFE) degradation can a frozen blood pressure estimator tolerate? This repository implements a virtual front end for photoplethysmography (PPG), two one-dimensional ResNet-18 estimators, and paired analyses of error and tracking.
 
@@ -44,6 +46,17 @@ Phase 2 confirmed all 12 individual hypotheses. Stage 3B confirmed C10. In Famil
 
 ## Reproduction scope
 
-The repository contains source code and configurations. It excludes recordings, participant lists, prediction tables, model binaries, manuscript files and private run histories. Reanalysis requires locally assembled predictions. Exact replay of the original Phase 2 and 3 access-controlled runs also requires the private protocols, records and original hash-pinned source. These dependencies are described in the linked guides. A Zenodo snapshot and checkpoint deposit are planned. No DOI has been assigned here.
+The repository contains source code and configurations. It excludes recordings, participant lists, prediction tables, model binaries, manuscript files and private run histories. Reanalysis requires locally assembled predictions. Exact replay of the original Phase 2 and 3 access-controlled runs also requires the private protocols, records and original hash-pinned source. These dependencies are described in the linked guides.
 
 The original study used the VitalDB component of PulseDB. See [PulseDB](https://doi.org/10.3389/fdgth.2022.1090854) and [VitalDB](https://doi.org/10.1038/s41597-022-01411-5) for the source data descriptions. Cite the software using [CITATION.cff](CITATION.cff). The [MIT license](LICENSE) applies to the repository software. External data and separately distributed models have their own terms.
+
+## Citation
+
+Gdoura, A. *PPG AFE robustness* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25406436
+
+The DOI identifies the study software release. The Python package retains its historical engine version. Check the Zenodo file list for availability of the original checkpoints. [Model verification instructions](docs/data_access.md#model-identity) include both expected hashes.
+
+### Author affiliations
+
+1. Department of Life Science Engineering, Technische Hochschule Mittelhessen University of Applied Sciences, Giessen, Germany
+2. Department of Mathematics and Computer Science, Free University of Berlin, Berlin, Germany

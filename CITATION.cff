@@ -2,9 +2,12 @@ cff-version: 1.2.0
 message: "Please cite this software and the associated study when using this implementation."
 title: "PPG AFE robustness"
 type: software
+version: "1.0.0"
+doi: "10.5281/zenodo.25406436"
 authors:
   - family-names: "Gdoura"
     given-names: "Ahmed"
+    affiliation: "Department of Life Science Engineering, Technische Hochschule Mittelhessen University of Applied Sciences, Giessen, Germany / Department of Mathematics and Computer Science, Free University of Berlin, Berlin, Germany"
     orcid: "https://orcid.org/0009-0001-3743-887X"
     website: "https://github.com/AhmdG"
 repository-code: "https://github.com/AhmdG/ppg-afe-robustness"
