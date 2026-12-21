@@ -5,7 +5,7 @@
 | Table I | p2plan/p2_plan.py and p3exec/afe_bp_specification_v3_0.py | Family membership and descriptive cells |
 | Table II | pulsedb_afe/config/study.yaml | Original grids, excluding E2b |
 | Table III | Stage summary_macro.csv, clean rows by mode | Subject-macro MAE |
-| Figure 1 | scripts/paper_figures.py | Counts and exclusion reasons transcribed from manuscript Figure 1 |
+| Figure 1 | scripts/reproduce.py | Screening decisions and allocation counts. The legacy scripts/paper_figures.py uses transcribed totals. |
 | Figure 2 | p2exec/p2_analyze.py → hypotheses.csv | Calibration-free intervals |
 | Figure 3 | p3exec/p3_analyze.py → hypotheses.csv | Ten C cells and two A cells |
 | Figure 4 | p3exec/p3ar_analyze.py → ladder.csv | Corrected exploratory arm |

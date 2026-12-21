@@ -1,4 +1,6 @@
-# Reproduction guide
+# Component and legacy workflows
+
+For the integrated workflow, see [From PulseDB recordings to figures](from_recordings.md).
 
 Run commands from a checkout. The wheel contains the core package. The checkout also supplies the stage scripts and tests. Follow [external inputs](data_access.md) first. Use fresh output directories outside Git.
 

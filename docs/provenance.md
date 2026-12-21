@@ -20,4 +20,4 @@ Verify checkpoint fields, training metadata, rights and authorship before distri
 python -m scripts.checkpoints "$PULSEDB_DIR/pulsedb_outputs" --inspect --stage "$PULSEDB_DIR/zenodo-review"
 ```
 
-The training code can include optimizer state, configuration and history in each file. Review these locally. If publishing a weights-only derivative, assign new hashes and distinguish it from the frozen files. For a versioned deposit, archive the reviewed Git tag alongside the verified files, identify the software and model terms separately, and cite the assigned version DOI. Never include the parent data directory.
+The training code can include optimizer state, configuration and history in each file. Review these locally. If publishing a weights-only derivative, assign new hashes and distinguish it from the frozen files. For the checkpoint deposit, link the versioned GitHub source, distinguish the software and model terms, and cite the checkpoint DOI separately. Never include the parent data directory.
